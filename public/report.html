@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Report</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+    header {
+      background: #0044cc;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0044cc;
+    }
+    canvas {
+      max-width: 600px;
+      margin: 20px auto;
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #0044cc;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .actions button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #0044cc;
+      color: white;
+      transition: background 0.3s;
+    }
+    .actions button:hover {
+      background: #003399;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button id="themeToggle" style="float:right; margin-top:-40px;">🌙 Dark Mode</button>
+
+    <h1>📊 Attendance Report</h1>
+  </header>
+
+  <main>
+    <h2>Summary Graph</h2>
+    <canvas id="attendanceChart"></canvas>
+
+    <h2>Detailed Records</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Status</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable">
+        <!-- Firestore data inject -->
+      </tbody>
+    </table>
+
+    <div class="actions">
+      <button onclick="location.href='index.html'">⬅ Back to Dashboard</button>
+      <button onclick="exportCSV()">⬇ Export CSV</button>
+      <button onclick="exportPDF()">📄 Export PDF</button>
+      <button onclick="exportExcel()">📊 Export Excel</button>
+      <button onclick="exportJSON()">🗂 Export JSON</button>
+    </div>
+  </main>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="app.js"></script>
+
+  <!-- External Libraries for Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <script>
+    // Load data from Firestore
+    db.collection("attendance").orderBy("timestamp", "desc").onSnapshot(snapshot => {
+      let presentCount = 0, absentCount = 0;
+      const table = document.getElementById("reportTable");
+      table.innerHTML = "";
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const row = `<tr>
+          <td>${data.name}</td>
+          <td>${data.status}</td>
+          <td>${data.timestamp.toDate().toLocaleString()}</td>
+        </tr>`;
+        table.innerHTML += row;
+
+        if (data.status === "present") presentCount++;
+        else absentCount++;
+      });
+
+      // Update chart
+      updateChart(presentCount, absentCount);
+    });
+
+    // Chart.js Graph
+    let chart;
+    function updateChart(present, absent) {
+      const ctx = document.getElementById("attendanceChart").getContext("2d");
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: "pie",
+        data: {
+          labels: ["Present", "Absent"],
+          datasets: [{
+            data: [present, absent],
+            backgroundColor: ["#28a745", "#e63946"]
+          }]
+        }
+      });
+    }
+
+    // Export CSV
+    function exportCSV() {
+      let csv = "Student Name,Status,Time\n";
+      document.querySelectorAll("#reportTable tr").forEach(row => {
+        const cols = row.querySelectorAll("td");
+        if (cols.length > 0) {
+          csv += `${cols[0].innerText},${cols[1].innerText},${cols[2].innerText}\n`;
+        }
+      });
+      const blob = new Blob([csv], { type: "text/csv" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "attendance_report.csv";
+      link.click();
+    }
+
+    // Export PDF
+    async function exportPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text("Attendance Report", 14, 20);
+
+      let y = 40;
+      document.querySelectorAll("#reportTable tr").forEach(row => {
+        const cols = row.querySelectorAll("td");
+        if (cols.length > 0) {
+          doc.text(`${cols[0].innerText} | ${cols[1].innerText} | ${cols[2].innerText}`, 14, y);
+          y += 10;
+        }
+      });
+      doc.save("attendance_report.pdf");
+    }
+
+    // Export Excel
+    function exportExcel() {
+      let wb = XLSX.utils.book_new();
+      let ws_data = [["Student Name", "Status", "Time"]];
+
+      document.querySelectorAll("#reportTable tr").forEach(row => {
+        const cols = row.querySelectorAll("td");
+        if (cols.length > 0) {
+          ws_data.push([cols[0].innerText, cols[1].innerText, cols[2].innerText]);
+        }
+      });
+
+      let ws = XLSX.utils.aoa_to_sheet(ws_data);
+      XLSX.utils.book_append_sheet(wb, ws, "Attendance");
+      XLSX.writeFile(wb, "attendance_report.xlsx");
+    }
+
+    // Export JSON
+    function exportJSON() {
+      let data = [];
+      document.querySelectorAll("#reportTable tr").forEach(row => {
+        const cols = row.querySelectorAll("td");
+        if (cols.length > 0) {
+          data.push({
+            name: cols[0].innerText,
+            status: cols[1].innerText,
+            time: cols[2].innerText
+          });
+        }
+      });
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "attendance_report.json";
+      link.click();
+    }
+  </script>
+</body>
+</html>

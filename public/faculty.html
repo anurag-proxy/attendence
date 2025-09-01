@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty - Attendance</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+    header {
+      background: #0044cc;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #0044cc;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+    form label {
+      font-weight: bold;
+    }
+    form input, form select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    form button {
+      padding: 10px;
+      background: #0044cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    form button:hover {
+      background: #003399;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #0044cc;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 10px;
+    }
+    .actions button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn {
+      background: #777;
+      color: white;
+    }
+    .back-btn:hover { background: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <button id="themeToggle" style="float:right; margin-top:-40px;">🌙 Dark Mode</button>
+
+    <h1>Faculty Attendance Management</h1>
+  </header>
+
+  <main>
+    <!-- Attendance Form -->
+    <h2>➕ Mark Attendance</h2>
+    <form id="attendanceForm">
+      <label for="studentName">Student Name</label>
+      <input type="text" id="studentName" placeholder="Enter student name" required>
+
+      <label for="status">Status</label>
+      <select id="status" required>
+        <option value="present">✅ Present</option>
+        <option value="absent">❌ Absent</option>
+      </select>
+
+      <button type="submit">Save Attendance</button>
+    </form>
+
+    <!-- Attendance Table -->
+    <h2>📊 Attendance Records</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Status</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceTable">
+        <!-- Data will be injected by app.js -->
+      </tbody>
+    </table>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="back-btn" onclick="location.href='index.html'">⬅ Back to Dashboard</button>
+    </div>
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Form Submission -->
+  <script>
+    const form = document.getElementById("attendanceForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value;
+      const status = document.getElementById("status").value;
+
+      await db.collection("attendance").add({
+        name: name,
+        status: status,
+        timestamp: new Date()
+      });
+
+      form.reset();
+      alert("✅ Attendance saved successfully!");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Attendance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo-title">
+    <img src="gbu-logo.png" alt="GBU Logo" class="logo">
+    <h1>Gautam Buddha University Attendance Dashboard</h1>
+  </div>
+  <button id="themeToggle">🌙 Dark Mode</button>
+</header>
+
+
+
+  <main>
+    <div class="card-container">
+      <div class="card">
+        <h2>📋 Mark Attendance</h2>
+        <p>Faculty can mark daily student attendance.</p>
+        <button onclick="location.href='faculty.html'">Go to Faculty Page</button>
+      </div>
+
+      <div class="card">
+        <h2>📊 View Reports</h2>
+        <p>Check attendance reports and statistics.</p>
+        <button onclick="location.href='report.html'">📊 View Reports</button>
+
+      </div>
+
+      <div class="card">
+        <h2>⚙ Settings</h2>
+        <p>Manage your profile and preferences.</p>
+        <button onclick="alert('Settings page coming soon!')">Open Settings</button>
+      </div>
+    </div>
+  </main>
+
+  <body>
+  <div>
+     <div class="wave"></div>
+     <div class="wave"></div>
+     <div class="wave"></div>
+  </div>
+</body>
+
+  <script>
+  const toggleBtn = document.getElementById("themeToggle");
+  const body = document.body;
+
+  // Load saved theme
+  if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark-mode");
+    toggleBtn.textContent = "🌞 Light Mode";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    body.classList.toggle("dark-mode");
+    if (body.classList.contains("dark-mode")) {
+      toggleBtn.textContent = "🌞 Light Mode";
+      localStorage.setItem("theme", "dark");
+    } else {
+      toggleBtn.textContent = "🌙 Dark Mode";
+      localStorage.setItem("theme", "light");
+    }
+  });
+</script>
+
+
+  <footer>
+    <p>© 2025 College Attendance System</p>
+  </footer>
+</body>
+</html>

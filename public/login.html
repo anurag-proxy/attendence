@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Faculty Login</h2>
+  <form id="loginForm">
+    <label>Email:</label>
+    <input type="email" id="email" placeholder="Enter faculty email">
+    
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button type="submit">Login</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      // ✅ Dummy credentials (hypothetical for prototype)
+      const dummyEmail = "gbu@gmail.com";
+      const dummyPassword = "admin";
+
+      if (email === dummyEmail && password === dummyPassword) {
+        // Save session info (optional)
+        localStorage.setItem("isFaculty", "true");
+        alert("Login successful!");
+        window.location.href = "faculty.html";
+      } else {
+        alert("Invalid credentials! Try again.");
+      }
+    });
+  </script>
+</body>
+</html>

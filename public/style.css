@@ -1,0 +1,242 @@
+/* 🌞 Light Theme (Default = Blue) */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* 🔹 Header Blue */
+header {
+  background: #0044cc;   /* blue */
+  color: white;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* 🔹 Theme Toggle Button (Blue in light mode) */
+#themeToggle {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #0044cc;
+  color: white;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+#themeToggle:hover {
+  background: #003399;
+  transform: scale(1.05);
+}
+
+/* 🔹 Main content box */
+main {
+  max-width: 1000px;
+  margin: 2rem auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+  margin: 0 0 1rem;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #0044cc;   /* blue */
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* 🔹 All Buttons Blue in Light Mode */
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #0044cc;
+  color: white;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+button:hover {
+  background: #003399;
+  transform: scale(1.05);
+}
+
+.actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 🌙 Dark Mode = Neon Green */
+body.dark-mode {
+  background: #1e1e2f;
+  color: #ddd;
+}
+
+body.dark-mode header {
+  background: #39FF14;   /* neon green */
+  color: black;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+body.dark-mode main {
+  background: #2c2c3c;
+  color: #ddd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+body.dark-mode table th {
+  background: #39FF14;   /* neon */
+  color: black;
+}
+
+body.dark-mode table td, 
+body.dark-mode table th {
+  border-color: #555;
+}
+
+body.dark-mode tr:nth-child(even) {
+  background: #3b3b4f;
+}
+
+/* 🔹 Dark Mode Buttons Neon Green */
+body.dark-mode button,
+body.dark-mode #themeToggle {
+  background: #39FF14;
+  color: black;
+}
+body.dark-mode button:hover,
+body.dark-mode #themeToggle:hover {
+  background: #32CD12;
+}
+
+/* Footer Styling */
+footer {
+  position: fixed;   /* Screen ke bottom pe stick kare */
+  bottom: 0;         /* Bottom se 0 distance */
+  left: 0;           /* Left se 0 distance */
+  width: 100%;       /* Full width */
+  background-color: rgba(0, 0, 0, 0.7); /* Transparent dark background */
+  color: #fff;       /* Text color */
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  z-index: 999;      /* Ensure it stays on top of other elements */
+}
+
+
+/* Dark Mode footer */
+body.dark-mode footer {
+  background: #111827;
+  color: #f9fafb;
+}
+
+/* Logo + Title alignment */
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* logo aur title ke beech thoda space */
+}
+
+.logo {
+  height: 50px; /* logo size adjust karo */
+  width: auto;
+}
+
+body {
+    margin: auto;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: auto;
+    background: linear-gradient(315deg, rgba(101,0,94,1) 3%, rgba(60,132,206,1) 38%, rgba(48,238,226,1) 68%, rgba(255,25,25,1) 98%);
+    animation: gradient 15s ease infinite;
+    background-size: 400% 400%;
+    background-attachment: fixed;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+.wave {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 1000% 1000% 0 0;
+    position: fixed;
+    width: 200%;
+    height: 12em;
+    animation: wave 10s -3s linear infinite;
+    transform: translate3d(0, 0, 0);
+    opacity: 0.8;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.wave:nth-of-type(2) {
+    bottom: -1.25em;
+    animation: wave 18s linear reverse infinite;
+    opacity: 0.8;
+}
+
+.wave:nth-of-type(3) {
+    bottom: -2.5em;
+    animation: wave 20s -1s reverse infinite;
+    opacity: 0.9;
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(0%);
+    }
+    25% {
+        transform: translateX(-25%);
+    }
+    50% {
+        transform: translateX(-50%);
+    }
+    75% {
+        transform: translateX(-25%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
